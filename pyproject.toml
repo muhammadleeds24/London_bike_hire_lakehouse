@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "london-bike-lakehouse"
+version = "1.0.0"
+description = "Medallion lakehouse for London Santander Cycles hires and weather, with analysis, demand model and dashboard"
+authors = [{ name = "Muhammad Arhum", email = "muhammad.leeds.24@gmail.com" }]
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/lakehouse/quality.py" = ["E501"]  # SQL check definitions read best on one line
