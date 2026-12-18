@@ -1,0 +1,31 @@
+name: Monthly data refresh
+
+# TfL publishes new journey extracts every two weeks. This rebuilds bronze → silver → gold from source,
+# runs the quality checks (the job fails if any check fails) and publishes the gold layer as a build artifact.
+on:
+  schedule:
+    - cron: "17 6 3 * *"   # 06:17 UTC on the 3rd of each month
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Run pipeline
+        run: python -m lakehouse.run
+      - name: Upload gold layer and quality report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gold-${{ github.run_number }}
+          path: |
+            data/gold/*.parquet
+            data/gold/_quality_report.json
+          retention-days: 30
