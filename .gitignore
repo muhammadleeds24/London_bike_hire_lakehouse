@@ -1,0 +1,16 @@
+# Data: bronze and silver are rebuilt from source by `python -m lakehouse.run`
+data/bronze/
+data/silver/
+data/warehouse.duckdb*
+# 91 MB of journey-level Parquet; the small gold tables are committed so the dashboard runs straight after clone
+data/gold/fact_journeys/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+.streamlit/secrets.toml
+.DS_Store
