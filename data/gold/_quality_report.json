@@ -1,0 +1,46 @@
+[
+  {
+    "check": "every day in the period is present",
+    "passed": true
+  },
+  {
+    "check": "8,760 weather hours with no gaps",
+    "passed": true
+  },
+  {
+    "check": "journey ids are unique",
+    "passed": true
+  },
+  {
+    "check": "no journey without a station key",
+    "passed": true
+  },
+  {
+    "check": "durations between 1 minute and 24 hours",
+    "passed": true
+  },
+  {
+    "check": "hourly totals reconcile with journeys",
+    "passed": true
+  },
+  {
+    "check": "daily departures reconcile with journeys",
+    "passed": true
+  },
+  {
+    "check": "\u2265 95% of journeys start at a station with coordinates",
+    "passed": true
+  },
+  {
+    "check": "weather values in plausible London ranges",
+    "passed": true
+  },
+  {
+    "check": "every abnormal day (< 20% of median hires) is explained by a known event",
+    "passed": true
+  },
+  {
+    "check": "rejected rows under 2% of raw journeys",
+    "passed": true
+  }
+]
